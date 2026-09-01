@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coursework Log — Jared Johnson</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+  <article>
+    <h1>Coursework Log</h1>
+    <p class="meta">Shorter exercises from certificate coursework — not full projects, kept separate from the work above.</p>
+
+    <h2>Cybersecurity Incident Report — SYN Flood Attack Analysis</h2>
+    <p class="meta">Google Cybersecurity Professional Certificate — August 2026</p>
+    <p>Guided activity: given a scenario where a travel agency's web server became unreachable, and a Wireshark packet capture showing a flood of TCP SYN requests, identify the attack and explain its impact.</p>
+
+    <h3>Attack Identification</h3>
+    <p>Identified the traffic pattern as a <strong>SYN flood</strong>. The capture showed SYN packets from many source IPs, but none of the three-way handshakes completed and the source addresses didn't trace back to real hosts — evidence of a single attacker spoofing addresses rather than a genuine distributed botnet, ruling out DDoS in favor of DoS. Each spoofed SYN prompts a SYN-ACK from the server, but since the source has no real host behind it, the final ACK never arrives and the connection sits half-open until it times out.</p>
+
+    <h3>Impact</h3>
+    <p>The flood of half-open connections fills the server's connection queue, leaving no room for legitimate requests — which is what produced the connection timeouts customers and employees saw. Beyond the technical failure, this has a direct business cost: lost sales during an active promotional period and reputational damage from customers seeing the site as unreliable or insecure.</p>
+
+    <h3>Mitigation</h3>
+    <p>Blocking the observed IP address only holds until the attacker spoofs a new one. Two mitigations that address the underlying mechanism instead: <strong>SYN cookies</strong>, which encode connection state into the SYN-ACK's initial sequence number so the server doesn't have to reserve a queue slot until the final ACK proves the client is real, and <strong>rate limiting</strong>, which caps how many connection attempts any single source can make per second.</p>
+  </article>
+</main>
+</body>
+</html>

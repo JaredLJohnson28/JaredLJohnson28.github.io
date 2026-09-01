@@ -1,0 +1,214 @@
+:root {
+  --bg: #0b0e14;
+  --bg-alt: #131826;
+  --border: #232a3b;
+  --text: #e6e9ef;
+  --text-dim: #9aa4b8;
+  --accent: #4fd1c5;
+  --accent-dim: #2f7a72;
+  --max-width: 760px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+main, header, footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+header {
+  padding-bottom: 1rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin-top: 0;
+}
+
+.contact-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.contact-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.cert-list, .skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cert-list li, .project-list li {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.status {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-left: 0.5rem;
+}
+
+.status.in-progress {
+  background: rgba(79, 209, 197, 0.15);
+  color: var(--accent);
+}
+
+.status.planned {
+  background: rgba(154, 164, 184, 0.15);
+  color: var(--text-dim);
+}
+
+.status.done {
+  background: rgba(79, 209, 197, 0.25);
+  color: var(--accent);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-list li {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+}
+
+.project-list a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-list a:hover {
+  color: var(--accent);
+}
+
+.project-list p {
+  color: var(--text-dim);
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+}
+
+footer {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--text-dim);
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+article h1 {
+  margin-bottom: 0.25rem;
+}
+
+article .meta {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+article h2 {
+  margin-top: 2rem;
+}
+
+article ul {
+  padding-left: 1.2rem;
+}

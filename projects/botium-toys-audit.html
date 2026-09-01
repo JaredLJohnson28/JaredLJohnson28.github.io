@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botium Toys Security Audit — Jared Johnson</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+  <article>
+    <h1>Botium Toys — Security Risk Assessment &amp; Compliance Audit</h1>
+    <p class="meta">Coursework project, Google Cybersecurity Professional Certificate — completed August 2026</p>
+
+    <h2>Summary</h2>
+    <p>An internal IT audit of Botium Toys, a fictional e-commerce case study, assessing whether the organization's existing controls align with industry standards and regulatory requirements. The audit evaluates user permissions, existing controls and protocols, and technology in use, then delivers mitigation recommendations for high-risk findings.</p>
+
+    <h2>Scope &amp; Goals</h2>
+    <ul>
+      <li>Assess user permissions, existing controls/procedures/protocols, and technology currently in use</li>
+      <li>Align practices with the NIST Cybersecurity Framework (CSF)</li>
+      <li>Establish policies and procedures to ensure regulatory compliance</li>
+      <li>Fortify system controls</li>
+    </ul>
+
+    <h2>Risk Assessment</h2>
+    <p>Assets in scope: employee equipment (end-user devices, remote workstations, peripherals, surveillance cameras) and the internal network storing customer, vendor, and organizational data.</p>
+    <p><strong>Finding:</strong> inadequate asset management — proper controls were not in place, putting the organization's compliance with U.S. and international regulations at risk.</p>
+    <p><strong>Risk score: 8 / 10</strong> — likelihood of a lost asset or regulatory fine rated high, driven by a lack of controls and non-adherence to PII-handling regulations.</p>
+
+    <h2>Controls Assessment</h2>
+    <p>Evaluated 14 administrative, technical, and physical controls against the source risk report:</p>
+    <table>
+      <thead>
+        <tr><th>Control</th><th>In Place?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Least privilege</td><td>No</td></tr>
+        <tr><td>Disaster recovery plan</td><td>No</td></tr>
+        <tr><td>Password policies</td><td>No</td></tr>
+        <tr><td>Separation of duties</td><td>No</td></tr>
+        <tr><td>Firewall</td><td>Yes</td></tr>
+        <tr><td>Intrusion detection system (IDS)</td><td>No</td></tr>
+        <tr><td>Backups</td><td>No</td></tr>
+        <tr><td>Antivirus software</td><td>Yes</td></tr>
+        <tr><td>Manual monitoring for legacy systems</td><td>Yes</td></tr>
+        <tr><td>Encryption</td><td>No</td></tr>
+        <tr><td>Password management system</td><td>No</td></tr>
+        <tr><td>Locks (offices, storefront, warehouse)</td><td>Yes</td></tr>
+        <tr><td>CCTV surveillance</td><td>Yes</td></tr>
+        <tr><td>Fire detection/prevention</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Compliance Checklist</h2>
+    <p><strong>PCI DSS</strong> — credit card data was not restricted to authorized users, not stored/transmitted in a secure environment, not encrypted at transaction touchpoints, and no secure password management policy was in place.</p>
+    <p><strong>GDPR</strong> — EU customer data was not kept private or secured (all employees had unrestricted access to PII/SPII) and data was not properly classified or inventoried. On the positive side, a 72-hour breach notification plan existed and privacy policies were documented and enforced.</p>
+    <p><strong>SOC</strong> — user access policies were not established and sensitive data was not kept confidential, though data integrity and availability to authorized users both held up.</p>
+
+    <h2>Recommendations</h2>
+    <ul>
+      <li>Implement a stronger password policy alongside a password management system</li>
+      <li>Restrict access using the principle of least privilege</li>
+      <li>Add encryption for credit card and other sensitive data</li>
+      <li>Deploy an intrusion detection system (IDS)</li>
+      <li>Establish a disaster recovery plan with regular backups</li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>

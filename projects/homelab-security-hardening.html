@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homelab Security Hardening — Jared Johnson</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+  <article>
+    <h1>Self-Hosted Docker Server — Access Recovery &amp; Security Hardening</h1>
+    <p class="meta">Personal infrastructure project — August 2026</p>
+
+    <h2>Summary</h2>
+    <p>A live security pass on a self-hosted Debian server running a Docker Compose media stack. Started as an access recovery problem — the SSH login credentials for the server's user account were unknown, and root login over SSH was already disabled — and turned into a broader audit that found and fixed several real configuration issues in the deployment.</p>
+
+    <h2>Scope &amp; Goals</h2>
+    <ul>
+      <li>Regain administrative access to the server without weakening its security posture (no re-enabling root SSH, no setting a recoverable password)</li>
+      <li>Audit the running Docker Compose stack for misconfigurations, stale software, and credential-handling issues</li>
+      <li>Remediate what could be fixed immediately; document what requires further access or a maintenance window</li>
+    </ul>
+
+    <h2>Access Recovery</h2>
+    <p>With no known password for the service account and root SSH disabled, password-based recovery wasn't an option. Instead: generated a fresh SSH keypair, then used the server's local GRUB boot menu to enter recovery mode and drop to a root shell — a path that requires physical access to the machine but never touches the network or requires a stored credential. From there, the new public key was appended directly to the account's <code>authorized_keys</code>, restoring access without ever creating, resetting, or knowing a password for the account. Root login over SSH stayed disabled throughout.</p>
+
+    <h2>Findings &amp; Remediation</h2>
+    <table>
+      <thead>
+        <tr><th>Finding</th><th>Risk</th><th>Remediation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>VPN credential hardcoded in plaintext inside the Docker Compose file</td><td>High — secret exposed in a file that could be shared, backed up, or committed to version control</td><td>Flagged for migration to a git-ignored <code>.env</code> file, with the credential scheduled for rotation</td></tr>
+        <tr><td>Two containers configured to bind the same host port</td><td>Medium — one service silently failed to start and sat unnoticed</td><td>Root-caused the conflict, removed the dead/duplicate service definition, confirmed the surviving service was functioning correctly</td></tr>
+        <tr><td>Several container images up to 12 months out of date</td><td>Medium — missing months of upstream bug and security fixes</td><td>Pulled current images for every service and recreated the containers on them</td></tr>
+        <tr><td>Pending OS-level security patches, including a kernel update</td><td>Medium — known vulnerabilities unpatched on the host</td><td>Identified and queued for a maintenance window requiring elevated privileges</td></tr>
+        <tr><td>Abandoned first-attempt deployment left on disk with mixed file ownership</td><td>Low — clutter and confusion, no active exposure</td><td>Partially removed; remaining files require elevated privileges to clear</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Skills Demonstrated</h2>
+    <ul>
+      <li>Linux system administration &amp; boot-level recovery (GRUB, single-user/recovery mode)</li>
+      <li>SSH key-based authentication and credential hygiene</li>
+      <li>Docker &amp; Docker Compose auditing</li>
+      <li>Secrets management (identifying and remediating hardcoded credentials)</li>
+      <li>Patch management</li>
+      <li>Principle of least privilege (key-only auth, root login disabled)</li>
+    </ul>
+  </article>
+</main>
+</body>
+</html>
