@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICMP Flood Incident Report — Jared Johnson</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+  <article>
+    <h1>ICMP Flood Incident Report — NIST Cybersecurity Framework Analysis</h1>
+    <p class="meta">Coursework project, Google Cybersecurity Professional Certificate — completed September 2026</p>
+
+    <h2>Summary</h2>
+    <p>An incident report analysis of a fictional denial-of-service (DoS) attack against a multimedia services company, structured around the five functions of the NIST Cybersecurity Framework (CSF): Identify, Protect, Detect, Respond, and Recover. A threat actor flooded the company's network with ICMP packets through an unconfigured firewall, taking internal network services offline for an estimated two hours.</p>
+
+    <h2>Identify</h2>
+    <p>The company was hit with a denial-of-service attack in which a threat actor flooded the network with a large volume of ICMP packets. The company's firewall was not properly configured, which allowed the flood of ICMP traffic through. The impact: the internal network was down for an estimated two hours, and network resources were unavailable to the whole company.</p>
+
+    <h2>Protect</h2>
+    <p>Going forward, the company needs to configure its firewall so that it rate-limits incoming ICMP packets and verifies source IP addresses to catch spoofed traffic, preventing a flood like this from reaching the network in the first place.</p>
+
+    <h2>Detect</h2>
+    <p>To detect an incident like this faster in the future, the company needs to implement network monitoring software that scans for abnormal traffic patterns, alongside an IDS/IPS system that filters suspicious ICMP traffic based on its characteristics. Together these alert the appropriate team when an intrusion or suspicious activity is happening, so it can be contained before it escalates into another multi-hour outage.</p>
+
+    <h2>Respond</h2>
+    <p>When responding to an attack like this in the future, the first step is containment — stopping the flood from reaching the network by way of the firewall rule limiting the number of incoming ICMP packets allowed at a given time. To neutralize the threat, the team blocks traffic from the suspicious source based on the firewall's source IP verification rather than trusting the packet's stated source IP alone, since ICMP floods are often sent with spoofed addresses that would make blocking the literal source IP ineffective. For analysis, the team reviews network logs to see which IPs sent traffic, what type, and at what time, to understand the scope and origin of the attack.</p>
+
+    <h2>Recover</h2>
+    <p>Recovery focuses on getting critical systems back online first, with everything else restored afterward. Before marking the incident resolved, the team runs a diagnostic check across the network to confirm nothing was damaged or compromised. Finally, the incident and the new mitigation techniques put in place are documented, so the organization can respond faster if something similar happens again.</p>
+  </article>
+</main>
+</body>
+</html>
